@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Eid Mubarak</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+color:white;
+text-align:center;
+}
+
+.container{
+width:90%;
+max-width:420px;
+padding:25px;
+border-radius:20px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(10px);
+box-shadow:0 0 25px rgba(0,0,0,0.4);
+}
+
+img{
+width:100%;
+max-width:260px;
+display:block;
+margin:auto;
+}
+
+.greeting{
+font-size:20px;
+margin:20px 0;
+background:linear-gradient(90deg,#ffd700,#fff,#ffd700);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+text-shadow:0 0 10px gold;
+}
+
+input{
+width:90%;
+padding:12px;
+border:none;
+border-radius:10px;
+font-size:16px;
+}
+
+button{
+margin-top:15px;
+padding:12px 18px;
+border-radius:25px;
+border:2px solid gold;
+background:transparent;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:gold;
+color:black;
+}
+
+#message{
+margin-top:20px;
+font-size:18px;
+}
+
+.whatsapp{
+display:none;
+background:#25D366;
+border:none;
+}
+
+.bottom-ad{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+display:flex;
+justify-content:center;
+z-index:9999;
+}
+
+</style>
+
+<!-- Adsterra Script Top -->
+<script>
+  atOptions = {
+    'key' : '90bd8533cb879f480cded6bf2bca88c4',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<img src="eid.gif">
+
+<div class="greeting">
+✨ Eid Mubarak! May this Eid bring joy, peace, and prosperity to all! ✨
+</div>
+
+<input id="name" placeholder="Enter your name">
+
+<br>
+
+<button onclick="generateWish()">Generate Eid Wish</button>
+
+<div id="message"></div>
+
+<button class="whatsapp" id="shareBtn" onclick="shareWhatsApp()">
+📲 Share on WhatsApp
+</button>
+
+<br>
+
+<button onclick="toggleMusic()">🔊 Music On / Off</button>
+
+<audio id="music" loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<!-- Bottom Ad -->
+<div class="bottom-ad">
+<script src="https://www.highperformanceformat.com/90bd8533cb879f480cded6bf2bca88c4/invoke.js"></script>
+</div>
+
+<script>
+
+let msg="";
+
+function generateWish(){
+
+let name=document.getElementById("name").value;
+
+if(name==""){
+alert("Please enter your name");
+return;
+}
+
+msg="Eid Mubarak from "+name+"! 🎉 Wishing you happiness and blessings!";
+
+document.getElementById("message").innerText=msg;
+
+document.getElementById("shareBtn").style.display="inline-block";
+
+let music=document.getElementById("music");
+
+music.play();
+
+}
+
+function shareWhatsApp(){
+
+let url=window.location.href;
+
+let text=msg+" "+url;
+
+window.open("https://wa.me/?text="+encodeURIComponent(text));
+
+}
+
+function toggleMusic(){
+
+let music=document.getElementById("music");
+
+if(music.paused){
+music.play();
+}else{
+music.pause();
+}
+
+}
+
+</script>
+
+</body>
+</html>
